@@ -1,0 +1,24 @@
+{
+  "name": "structure",
+  "version": "0.1.0",
+  "engines": {
+    "node": "26.15.0"
+  },
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hackdanismo/structure.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/hackdanismo/structure/issues"
+  },
+  "homepage": "https://github.com/hackdanismo/structure#readme"
+}
