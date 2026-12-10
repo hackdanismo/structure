@@ -5,8 +5,8 @@
 
 Can be used alongside `Reset` and `Grid` projects:
 
-- [https://github.com/hackdanismo/reset](Reset)
-- [https://github.com/hackdanismo/grid](Grid)
+- [reset](https://github.com/hackdanismo/reset)
+- [grid](https://github.com/hackdanismo/grid)
 
 ## How to use
 Download the `structure.css` or `structure.min.css` stylesheets and add to your web project in the same location as all other CSS stylesheets. It is recommended to use the `structure.min.css` stylesheet for production as this has a reduced file size and has been optimised for production websites.
