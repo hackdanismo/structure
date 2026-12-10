@@ -1,9 +1,10 @@
 # structure
+**This is still a development build**
 
 ## What is structure?
-`Structure` is a stylesheet for adding the initial layout and structure to a website or web application. Contains the `CSS` for a responsive `section` and `container` to manage layouts across pages. Open-source and released under the [MIT licence](https://github.com/hackdanismo/structure/blob/main/LICENSE).
+`structure` is a stylesheet for adding the initial layout and structure to a website or web application. Contains the `CSS` for a responsive `section` and `container` to manage layouts across pages. Open-source and released under the [MIT licence](https://github.com/hackdanismo/structure/blob/main/LICENSE).
 
-Can be used alongside `Reset` and `Grid` projects:
+Can be used alongside the `reset` and `grid` projects:
 
 - [reset](https://github.com/hackdanismo/reset)
 - [grid](https://github.com/hackdanismo/grid)
@@ -63,4 +64,4 @@ $ npm run minify:css
 ```
 
 ## Licence
-The project is created by `Dan Jackson` and released under the [MIT licence](https://github.com/hackdanismo/reset/blob/main/LICENSE).
+The project is created by `Dan Jackson` and released under the [MIT licence](https://github.com/hackdanismo/structure/blob/main/LICENSE).
