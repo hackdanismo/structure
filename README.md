@@ -52,6 +52,8 @@ $ cd structure
 It is recommended to set `Node` to the recommended version. For this [nvm](https://github.com/nvm-sh/nvm) `(Node Version Manager)` is used.
 
 ```shell
+# Install the Node version specified, if not already installed
+$ nvm install
 # This will set the recommended Node version, if installed, using nvm
 $ nvm use
 ```
@@ -61,6 +63,96 @@ CSS changes should be made inside of the `structure.css` stylesheet file. Once c
 
 ```shell
 $ npm run minify:css
+```
+
+### Bundle Stylesheets
+For projects that use multiple stylesheets, there maybe a need to bundle multiple CSS files into a single stylesheet for use is a project. 
+
+Begin by installing `Bun`:
+
+```bash
+# Install globally using npm if Node is installed
+$ npm install -g bun
+# Install using Homebrew on macOS
+$ brew install oven-sh/bun/bun
+
+# macOS or Linux (Terminal)
+$ curl -fsSL https://bun.sh/install | bash
+# Windows (Powershell)
+$ powershell -c "irm bun.sh/install.ps1 | iex"
+```
+
+Within the project, create a `main.css` stylesheet and use the `@import` directive to import all CSS stylesheets into a single file during the build process.
+
+```css
+/* main.css */
+
+@import "./reset.css";
+@import "./grid.css";
+@import "./structure.css";
+```
+
+The file structure example:
+
+```
+my-project/
+├── src/
+│   └── styles/
+│       ├── main.css
+│       ├── reset.css
+│       ├── grid.css
+│       ├── structure.css
+├── dist/
+│   ├── main.css
+├── index.html
+└── package.json
+```
+
+Run the following command from the project root:
+
+```bash
+# Generate the bundled stylesheet and retain the name of main.css in the dist/ directory
+$ bun build ./src/styles/main.css --outdir ./dist
+# Minified stylesheet that is output as main.css
+$ bun build ./src/styles/main.css --outdoor ./dist --minify
+# To set the name of the output file and location of the bundled stylesheet
+$ bun build ./src/styles/main.css --outfile ./dist/styles.css
+# Minified version with a custom filename
+$ bun build ./src/styles/main.css --outfile ./dist/styles.min.css --minify
+# Combined
+$ bun build ./src/styles/main.css --outdir ./dist --entry-naming "styles.min.css" --minify
+
+# Generate a cache busting name:
+$ bun build ./src/styles/main.css --outdir ./dist --entry-naming "styles.[hash].css" --minify
+```
+
+Alternatively, add build scripts to the `package.json` file:
+
+```json
+{
+  "scripts": {
+    "build:css": "bun build ./src/styles/main.css --outdir ./dist --minify",
+    "watch:css": "bun build ./src/styles/main.css --outdir ./dist --watch"
+  }
+}
+```
+
+For production:
+
+```bash
+$ bun run build:css
+```
+
+For development, automatically rebuilding whenever a stylesheet changes:
+
+```bash
+$ bun run watch:css
+```
+
+This will generate a `dist/` directory inside of the project folder containing the `main.css` stylesheet for use in the project. Update the `HTML` to point to this stylesheet:
+
+```html
+<link rel="stylesheet" href="./dist/main.css">
 ```
 
 ## Licence
